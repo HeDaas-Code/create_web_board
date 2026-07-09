@@ -1,29 +1,30 @@
-/* Create Web Board — kanban-style dashboard
- * Theme: dark base + Create orange accent, card-grid layout (Feishu-style).
- * Layout: topbar (52px) + responsive auto-fill card grid.
+/* Create Web Board — Industrial Dashboard Theme
+ * Theme: warm industrial base with copper/brass accent, robust card-grid layout.
+ * Inspired by the mechanical aesthetic of the Create mod (蒸汽朋克工业仪表盘).
+ * Layout: topbar (56px) + responsive auto-fill card grid.
  */
 
 :root {
-    --bg-0: #0b0d12;
-    --bg-1: #12151c;
-    --bg-2: #1a1e27;
-    --bg-3: #232834;
-    --bg-card: #161a22;
-    --bg-card-hover: #1b2029;
-    --border: #262b36;
-    --border-soft: #1e232d;
-    --text-0: #e8eaef;
-    --text-1: #a8aebc;
-    --text-2: #6a7180;
-    --text-3: #4a5060;
-    --accent: #FAA21B;
-    --accent-dim: #b87613;
-    --accent-soft: rgba(250, 162, 27, 0.14);
-    --ok: #4ec9b0;
-    --err: #f48771;
-    --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
-    --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--accent-dim);
-    --radius: 10px;
+    --bg-0: #0c0a09;
+    --bg-1: #151210;
+    --bg-2: #1c1917;
+    --bg-3: #292524;
+    --bg-card: #171412;
+    --bg-card-hover: #1e1a17;
+    --border: #302b27;
+    --border-soft: #272220;
+    --text-0: #f5f0eb;
+    --text-1: #b5a99a;
+    --text-2: #78716c;
+    --text-3: #57534e;
+    --accent: #e8933a;
+    --accent-dim: #b06e22;
+    --accent-soft: rgba(232, 147, 58, 0.12);
+    --ok: #6ee7b7;
+    --err: #fb923c;
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.4);
+    --shadow-card-hover: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--accent-dim);
+    --radius: 8px;
 }
 
 * { box-sizing: border-box; }
@@ -49,40 +50,40 @@ html, body {
     z-index: 10;
     display: flex;
     align-items: center;
-    height: 52px;
-    padding: 0 20px;
-    background: var(--bg-1);
+    height: 56px;
+    padding: 0 24px;
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-0));
     border-bottom: 1px solid var(--border);
     gap: 16px;
-    backdrop-filter: blur(8px);
+    backdrop-filter: blur(12px);
 }
 
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; letter-spacing: 0.02em; }
 .brand-mark {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
-    background: linear-gradient(135deg, var(--accent), #d98510);
-    color: #1a1a1a;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--accent), #c97520);
+    color: #1a1209;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(250, 162, 27, 0.35);
+    box-shadow: 0 2px 10px rgba(232, 147, 58, 0.3), inset 0 1px 0 rgba(255,255,255,0.15);
 }
-.brand-text { color: var(--text-0); letter-spacing: 0.01em; }
+.brand-text { color: var(--text-0); letter-spacing: 0.03em; }
 
 .search-box {
     display: flex;
     align-items: center;
     gap: 8px;
-    height: 32px;
-    padding: 0 12px;
+    height: 34px;
+    padding: 0 14px;
     background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 8px;
     color: var(--text-2);
-    min-width: 240px;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    min-width: 260px;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 .search-box:focus-within {
     border-color: var(--accent-dim);
@@ -115,11 +116,11 @@ html, body {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    height: 26px;
-    padding: 0 11px;
+    height: 28px;
+    padding: 0 12px;
     background: var(--bg-2);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 14px;
     color: var(--text-1);
     font-size: 12px;
 }
@@ -134,9 +135,9 @@ html, body {
 .dot-off  { background: var(--text-2); }
 
 @keyframes pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(78, 201, 176, 0.5); }
-    70%  { box-shadow: 0 0 0 6px rgba(78, 201, 176, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(78, 201, 176, 0); }
+    0%   { box-shadow: 0 0 0 0 rgba(110, 231, 183, 0.5); }
+    70%  { box-shadow: 0 0 0 6px rgba(110, 231, 183, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(110, 231, 183, 0); }
 }
 
 .clock {
@@ -154,11 +155,11 @@ html, body {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 16px;
-    padding: 20px;
+    padding: 24px;
     align-content: start;
 }
 
-.board-grid:empty { display: none; }   /* let empty-state show through */
+.board-grid:empty { display: none; }
 
 /* ---------- Card ---------- */
 
@@ -170,16 +171,16 @@ html, body {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
-    animation: card-in 0.25s ease-out;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    animation: card-in 0.3s ease-out;
 }
 .card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-card-hover);
     border-color: var(--accent-dim);
 }
 @keyframes card-in {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -187,7 +188,7 @@ html, body {
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 13px 16px 10px;
+    padding: 14px 16px 10px;
     border-bottom: 1px solid var(--border-soft);
     background: linear-gradient(180deg, var(--bg-card-hover), var(--bg-card));
 }
@@ -196,26 +197,27 @@ html, body {
     flex: 1;
     min-width: 0;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-0);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    letter-spacing: 0.01em;
 }
 .card-live {
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
-    height: 18px;
-    padding: 0 8px;
-    background: rgba(78, 201, 176, 0.12);
-    border: 1px solid rgba(78, 201, 176, 0.3);
-    border-radius: 9px;
+    height: 20px;
+    padding: 0 9px;
+    background: rgba(110, 231, 183, 0.1);
+    border: 1px solid rgba(110, 231, 183, 0.25);
+    border-radius: 10px;
     color: var(--ok);
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     gap: 5px;
 }
 .live-dot {
@@ -240,10 +242,10 @@ html, body {
 .card-meta .chip {
     display: inline-flex;
     align-items: center;
-    height: 20px;
-    padding: 0 8px;
+    height: 22px;
+    padding: 0 9px;
     background: var(--accent-soft);
-    border: 1px solid var(--accent-dim);
+    border: 1px solid rgba(232, 147, 58, 0.25);
     border-radius: 4px;
     color: var(--accent);
     font-size: 11px;
@@ -252,6 +254,7 @@ html, body {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-weight: 500;
 }
 .card-time {
     margin-left: auto;
@@ -267,7 +270,7 @@ html, body {
     list-style: none;
     font-family: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", monospace;
     font-size: 13px;
-    line-height: 1.65;
+    line-height: 1.7;
     flex: 1;
     overflow: auto;
     max-height: 280px;
@@ -304,7 +307,7 @@ html, body {
 .card-foot {
     padding: 8px 16px;
     border-top: 1px solid var(--border-soft);
-    background: var(--bg-1);
+    background: linear-gradient(180deg, var(--bg-card), var(--bg-1));
     color: var(--text-2);
     font-size: 11px;
     display: flex;
@@ -315,12 +318,12 @@ html, body {
 /* ---------- Offline / stale card ---------- */
 
 .card-offline {
-    opacity: 0.7;
+    opacity: 0.65;
     border-color: var(--border);
 }
 .card-offline:hover {
     border-color: var(--border);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 .card-offline .card-head {
@@ -328,8 +331,8 @@ html, body {
 }
 
 .card-offline .card-live {
-    background: rgba(106, 113, 128, 0.15);
-    border-color: rgba(106, 113, 128, 0.3);
+    background: rgba(120, 113, 108, 0.12);
+    border-color: rgba(120, 113, 108, 0.25);
     color: var(--text-2);
 }
 .card-offline .card-live .live-dot {
@@ -355,10 +358,10 @@ html, body {
 .remove-btn:hover {
     color: var(--err);
     border-color: var(--err);
-    background: rgba(244, 135, 113, 0.1);
+    background: rgba(251, 146, 60, 0.1);
 }
 .remove-btn:active {
-    background: rgba(244, 135, 113, 0.2);
+    background: rgba(251, 146, 60, 0.2);
 }
 
 /* ---------- Last-seen timer ---------- */
@@ -374,7 +377,7 @@ html, body {
 
 @keyframes last-seen-tick {
     0%, 100% { opacity: 1; }
-    50%      { opacity: 0.65; }
+    50%      { opacity: 0.6; }
 }
 
 /* ---------- Empty state ---------- */
@@ -388,25 +391,27 @@ html, body {
     padding: 80px 24px;
     color: var(--text-2);
     gap: 8px;
-    min-height: calc(100vh - 52px);
+    min-height: calc(100vh - 56px);
 }
-.empty-state svg { color: var(--text-3); opacity: 0.6; margin-bottom: 12px; }
+.empty-state svg { color: var(--text-3); opacity: 0.5; margin-bottom: 16px; }
 .empty-state h2 {
     margin: 0 0 8px;
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
     color: var(--text-1);
+    letter-spacing: 0.02em;
 }
-.empty-state p { margin: 4px 0; font-size: 13px; line-height: 1.7; color: var(--text-2); }
+.empty-state p { margin: 4px 0; font-size: 13px; line-height: 1.8; color: var(--text-2); }
 .empty-state p b { color: var(--accent); }
-.empty-state p.hint { font-size: 12px; color: var(--text-3); margin-top: 12px; }
+.empty-state p.hint { font-size: 12px; color: var(--text-3); margin-top: 16px; }
 .empty-state code {
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
     color: var(--accent);
     background: var(--accent-soft);
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 4px;
     font-size: 11px;
+    border: 1px solid rgba(232, 147, 58, 0.15);
 }
 .empty-state[hidden] { display: none; }
 
@@ -432,9 +437,9 @@ html, body {
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: rgba(8, 10, 14, 0.66);
-    backdrop-filter: blur(4px);
-    animation: overlay-in 0.18s ease-out;
+    background: rgba(8, 6, 5, 0.7);
+    backdrop-filter: blur(6px);
+    animation: overlay-in 0.2s ease-out;
 }
 @keyframes overlay-in {
     from { opacity: 0; }
@@ -448,13 +453,13 @@ html, body {
     flex-direction: column;
     background: var(--bg-1);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    border-radius: 12px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(232, 147, 58, 0.05);
     overflow: hidden;
-    animation: modal-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: modal-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @keyframes modal-in {
-    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
     to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -462,7 +467,7 @@ html, body {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 16px 20px;
+    padding: 18px 22px;
     border-bottom: 1px solid var(--border);
     background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
 }
@@ -471,19 +476,20 @@ html, body {
     flex: 1;
     min-width: 0;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-0);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    letter-spacing: 0.01em;
 }
 .modal-close {
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     background: transparent;
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -504,7 +510,7 @@ html, body {
 }
 
 .modal-section {
-    padding: 16px 20px;
+    padding: 16px 22px;
     border-bottom: 1px solid var(--border-soft);
 }
 .modal-section:last-child { border-bottom: none; }
@@ -513,9 +519,10 @@ html, body {
     display: block;
     margin-bottom: 8px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-1);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
 .rename-row {
@@ -524,8 +531,8 @@ html, body {
 }
 .rename-row input {
     flex: 1;
-    height: 34px;
-    padding: 0 12px;
+    height: 36px;
+    padding: 0 14px;
     background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -533,7 +540,7 @@ html, body {
     font-size: 13px;
     font-family: inherit;
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 .rename-row input:focus {
     border-color: var(--accent-dim);
@@ -557,7 +564,7 @@ html, body {
 .modal-section-title {
     margin: 0;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-1);
 }
 .modal-section-meta {
@@ -575,7 +582,7 @@ html, body {
     border-radius: 8px;
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
     font-size: 13px;
-    line-height: 1.65;
+    line-height: 1.7;
     counter-reset: mline;
 }
 .modal-lines li {
@@ -612,7 +619,7 @@ html, body {
     padding-right: 2px;
 }
 .hist-empty {
-    padding: 18px;
+    padding: 20px;
     text-align: center;
     color: var(--text-3);
     font-size: 12px;
@@ -631,7 +638,7 @@ html, body {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 7px 12px;
+    padding: 8px 12px;
     background: var(--bg-2);
     border-bottom: 1px solid var(--border-soft);
     font-size: 11px;
@@ -649,7 +656,7 @@ html, body {
     list-style: none;
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
     font-size: 12px;
-    line-height: 1.55;
+    line-height: 1.6;
     color: var(--text-0);
     counter-reset: hl;
 }
@@ -677,13 +684,13 @@ html, body {
     border: 1px solid var(--border-soft);
     border-radius: 8px;
     background: var(--bg-0);
-    padding: 10px 12px 6px;
+    padding: 12px 14px 8px;
 }
 .chart-legend {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 14px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 .legend-item {
     display: inline-flex;
@@ -725,7 +732,7 @@ html, body {
     font-size: 10px;
 }
 .chart-line {
-    stroke-width: 1.8;
+    stroke-width: 2;
     stroke-linejoin: round;
     stroke-linecap: round;
 }
@@ -747,7 +754,7 @@ html, body {
 }
 .hist-raw > summary {
     cursor: pointer;
-    padding: 7px 12px;
+    padding: 8px 12px;
     font-size: 11px;
     color: var(--text-2);
     user-select: none;
@@ -773,7 +780,7 @@ html, body {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 14px 20px;
+    padding: 14px 22px;
     border-top: 1px solid var(--border);
     background: var(--bg-1);
 }
@@ -790,15 +797,15 @@ html, body {
 /* ---------- Buttons ---------- */
 
 .btn {
-    height: 34px;
-    padding: 0 16px;
+    height: 36px;
+    padding: 0 18px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--bg-2);
     color: var(--text-0);
     font-size: 13px;
     font-family: inherit;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.05s;
     white-space: nowrap;
@@ -809,21 +816,21 @@ html, body {
 .btn-primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #1a1a1a;
-    font-weight: 600;
+    color: #1a1209;
+    font-weight: 700;
 }
 .btn-primary:hover:not(:disabled) {
-    background: #ffb53a;
-    border-color: #ffb53a;
+    background: #f0a348;
+    border-color: #f0a348;
 }
 
 .btn-danger {
     background: transparent;
-    border-color: rgba(244, 135, 113, 0.4);
+    border-color: rgba(251, 146, 60, 0.35);
     color: var(--err);
 }
 .btn-danger:hover:not(:disabled) {
-    background: rgba(244, 135, 113, 0.12);
+    background: rgba(251, 146, 60, 0.1);
     border-color: var(--err);
 }
 
@@ -857,8 +864,8 @@ html, body {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    height: 34px;
-    padding: 0 12px;
+    height: 36px;
+    padding: 0 14px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: var(--bg-2);
@@ -897,19 +904,19 @@ html, body {
     flex-direction: column;
     gap: 0;
 }
-.group-section { margin-bottom: 24px; }
+.group-section { margin-bottom: 28px; }
 .group-section:last-child { margin-bottom: 0; }
 .group-head {
     display: flex;
     align-items: baseline;
     gap: 10px;
-    margin: 0 0 10px 2px;
+    margin: 0 0 12px 2px;
 }
 .group-title {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
     color: var(--text-0);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
 }
 .group-title .group-count {
     color: var(--text-2);
@@ -930,23 +937,24 @@ html, body {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    padding: 0 14px;
+    padding: 0 16px;
     margin-top: 8px;
 }
 .card-tag {
     font-size: 10px;
     line-height: 1;
-    padding: 3px 7px;
+    padding: 3px 8px;
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent);
-    border: 1px solid rgba(250, 162, 27, 0.25);
+    border: 1px solid rgba(232, 147, 58, 0.2);
+    font-weight: 500;
 }
 .card-items {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    padding: 0 14px;
+    padding: 0 16px;
     margin-top: 6px;
 }
 .card-item-thumb {
@@ -978,14 +986,14 @@ html, body {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    min-height: 24px;
+    min-height: 28px;
 }
 .tag-chip {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     font-size: 12px;
-    padding: 4px 8px 4px 10px;
+    padding: 5px 10px 5px 12px;
     border-radius: 999px;
     background: var(--bg-3);
     border: 1px solid var(--border);
@@ -1062,7 +1070,7 @@ html, body {
 
 /* ---------- Item picker modal (modal-over-modal) ---------- */
 
-.item-picker-overlay { z-index: 60; }   /* above .modal-overlay (50) — modal-over-modal */
+.item-picker-overlay { z-index: 60; }
 .item-picker-modal {
     width: min(680px, 92vw);
     max-height: 80vh;
@@ -1197,20 +1205,19 @@ html, body {
 .net-stat-label {
     font-size: 11px;
     color: var(--text-2);
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
 }
 .net-stat-value {
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-0);
     font-variant-numeric: tabular-nums;
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
 }
-.net-stat.produce { border-color: rgba(78, 201, 176, 0.3); }
+.net-stat.produce { border-color: rgba(110, 231, 183, 0.25); }
 .net-stat.produce .net-stat-value { color: var(--ok); }
-.net-stat.consume { border-color: rgba(250, 162, 27, 0.3); }
+.net-stat.consume { border-color: rgba(232, 147, 58, 0.25); }
 .net-stat.consume .net-stat-value { color: var(--accent); }
-/* surplus stat 已移除：剩余应力改由 storage 成员实测值代表，不再用 surplus=产−消 派生 */
 
 .net-members {
     display: flex;
@@ -1240,7 +1247,7 @@ html, body {
 }
 .net-member .member-dot.role-producer { background: var(--ok); }
 .net-member .member-dot.role-consumer { background: var(--accent); }
-.net-member .member-dot.role-storage { background: #5aa9ff; }
+.net-member .member-dot.role-storage { background: #7dd3fc; }
 .net-member .member-name {
     flex: 1;
     min-width: 0;
@@ -1261,33 +1268,33 @@ html, body {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    height: 18px;
-    padding: 0 7px;
+    height: 20px;
+    padding: 0 8px;
     border-radius: 4px;
     font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    letter-spacing: 0.03em;
     border: 1px solid transparent;
 }
 .role-badge.role-producer {
-    background: rgba(78, 201, 176, 0.12);
-    border-color: rgba(78, 201, 176, 0.3);
+    background: rgba(110, 231, 183, 0.1);
+    border-color: rgba(110, 231, 183, 0.25);
     color: var(--ok);
 }
 .role-badge.role-consumer {
-    background: rgba(250, 162, 27, 0.12);
-    border-color: rgba(250, 162, 27, 0.3);
+    background: rgba(232, 147, 58, 0.1);
+    border-color: rgba(232, 147, 58, 0.25);
     color: var(--accent);
 }
 .role-badge.role-storage {
-    background: rgba(90, 169, 255, 0.12);
-    border-color: rgba(90, 169, 255, 0.3);
-    color: #5aa9ff;
+    background: rgba(125, 211, 252, 0.1);
+    border-color: rgba(125, 211, 252, 0.25);
+    color: #7dd3fc;
 }
 .net-card-foot {
     padding: 8px 16px;
     border-top: 1px solid var(--border-soft);
-    background: var(--bg-1);
+    background: linear-gradient(180deg, var(--bg-card), var(--bg-1));
     color: var(--text-2);
     font-size: 11px;
     display: flex;
@@ -1317,8 +1324,8 @@ html, body {
 
 .net-editor-name-input {
     width: 100%;
-    height: 34px;
-    padding: 0 12px;
+    height: 36px;
+    padding: 0 14px;
     background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 8px;
@@ -1327,7 +1334,7 @@ html, body {
     font-family: inherit;
     outline: none;
     margin-bottom: 12px;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 .net-editor-name-input:focus {
     border-color: var(--accent-dim);
@@ -1364,7 +1371,7 @@ html, body {
     white-space: nowrap;
 }
 .net-member-role {
-    height: 28px;
+    height: 30px;
     padding: 0 8px;
     background: var(--bg-2);
     border: 1px solid var(--border);
@@ -1377,7 +1384,7 @@ html, body {
 }
 .net-member-label-input,
 .net-member-line-input {
-    height: 28px;
+    height: 30px;
     padding: 0 8px;
     background: var(--bg-2);
     border: 1px solid var(--border);
@@ -1412,10 +1419,10 @@ html, body {
 .net-member-remove:hover {
     color: var(--err);
     border-color: var(--err);
-    background: rgba(244, 135, 113, 0.1);
+    background: rgba(251, 146, 60, 0.1);
 }
 .net-editor-empty {
-    padding: 18px;
+    padding: 20px;
     text-align: center;
     color: var(--text-3);
     font-size: 12px;
@@ -1427,7 +1434,7 @@ html, body {
 
 /* ---------- Board picker modal ---------- */
 
-.board-picker-overlay { z-index: 70; }   /* above network editor (60) — modal-over-modal-over-modal */
+.board-picker-overlay { z-index: 70; }
 .board-picker-list {
     display: flex;
     flex-direction: column;
@@ -1500,7 +1507,7 @@ html, body {
 }
 .chart-rate-annotation {
     margin-top: 6px;
-    padding: 4px 10px;
+    padding: 5px 10px;
     background: var(--bg-2);
     border: 1px solid var(--border-soft);
     border-radius: 6px;
